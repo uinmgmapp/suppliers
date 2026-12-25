@@ -1,0 +1,53 @@
+import { lang } from './shared/i18n';
+
+const en = {
+  title: 'Suppliers', dashboard: 'Dashboard', work: 'My work', suppliers: 'Suppliers',
+  noAccess: 'You do not have access to Suppliers. Ask an admin to give you access in Admin > Employees > Access (Suppliers or Procurement).',
+  newSupplier: 'New supplier', edit: 'Edit', save: 'Save', saved: 'Saved.', cancel: 'Cancel', back: 'Suppliers', search: 'Search name, code or what they supply',
+  allStatus: 'Every status', allReview: 'Every review state', allCats: 'Every category',
+  code: 'Code', name: 'Company name', nameTh: 'Company name (Thai)', regNo: 'Company registration or tax number', regNoHelp: 'The company\'s number, never a person\'s ID card number.',
+  address: 'Address', website: 'Website', email: 'Email', phone: 'Phone', categories: 'Categories', categoriesHelp: 'Separate with commas, for example IT, Cleaning, Uniforms.',
+  supplies: 'What they supply', paymentTerms: 'Payment terms', note: 'Note', contacts: 'Contacts', addContact: '+ Contact', contactName: 'Name', contactRole: 'Role', remove: 'Remove',
+  riskQs: 'Questions for eGRC', riskHelp: 'Ticking any of these sends the supplier to eGRC\'s third parties for a review. Purchase orders then follow the review result.',
+  q_handles_pd: 'They see or keep personal data for us (staff, customers)', q_critical: 'We could not run a service without them',
+  q_site_access: 'Their people work at our sites without an escort', q_system_access: 'They get accounts on our systems',
+  status: 'Status', st_active: 'Active', st_on_hold: 'On hold', st_blocked: 'Blocked', why: 'Why', setStatus: 'Change status', activate: 'Make active', hold: 'Put on hold', block: 'Block',
+  blockHelp: 'A blocked supplier cannot get new purchase orders. On hold shows a warning.',
+  review: 'eGRC review', rv_not_needed: 'Not needed', rv_pending: 'Not finished', rv_ok: 'Passed', rv_failed: 'Failed', rv_overdue: 'Overdue',
+  tier: 'Tier', rating: 'Result', completed: 'Completed', validUntil: 'Valid until', inProgress: 'An assessment is in progress', synced: 'Last read from eGRC', never: 'not yet',
+  refresh: 'Read from eGRC now', refreshAsked: 'Asked eGRC. The answer usually arrives within a minute; open the supplier again then.',
+  sendAll: 'Send all to eGRC again', sendAllDone: '{n} suppliers sent to eGRC.', sendAllHelp: 'For the first link, or if eGRC lost its copy.',
+  egrcHelp: 'eGRC\'s GRC team tiers the supplier and runs the assessment. The result comes back here every 30 minutes.',
+  orders: 'Purchase orders', ordersN: 'orders', onTime: 'on time', receipts: 'deliveries', noOrders: 'No purchase orders yet.',
+  kActive: 'Active suppliers', kNeedReview: 'Go to eGRC for review', kPending: 'Review not finished', kFailed: 'Review failed or overdue', kHeld: 'On hold or blocked',
+  wFailed: 'Suppliers whose eGRC review failed or is overdue', wPending: 'Suppliers waiting for their eGRC review', wHeld: 'Suppliers on hold', wNothing: 'Nothing waiting.',
+  none: 'No suppliers yet.', viewer: 'You can look up suppliers. Accounting and the Suppliers managers change them.',
+  createdBy: 'Added by',
+};
+type Dict = Record<keyof typeof en, string>;
+const th: Dict = {
+  title: 'ผู้ขาย', dashboard: 'แดชบอร์ด', work: 'งานของฉัน', suppliers: 'ผู้ขาย',
+  noAccess: 'คุณไม่มีสิทธิ์ใช้ระบบผู้ขาย ขอให้ผู้ดูแลระบบให้สิทธิ์ที่ ผู้ดูแลระบบ > พนักงาน > สิทธิ์ (ผู้ขาย หรือ จัดซื้อ)',
+  newSupplier: 'เพิ่มผู้ขาย', edit: 'แก้ไข', save: 'บันทึก', saved: 'บันทึกแล้ว', cancel: 'ยกเลิก', back: 'ผู้ขาย', search: 'ค้นหาชื่อ รหัส หรือสิ่งที่จำหน่าย',
+  allStatus: 'ทุกสถานะ', allReview: 'ทุกผลการประเมิน', allCats: 'ทุกหมวด',
+  code: 'รหัส', name: 'ชื่อบริษัท', nameTh: 'ชื่อบริษัท (ไทย)', regNo: 'เลขทะเบียนนิติบุคคลหรือเลขผู้เสียภาษี', regNoHelp: 'เลขของบริษัท ห้ามใส่เลขบัตรประชาชนของบุคคล',
+  address: 'ที่อยู่', website: 'เว็บไซต์', email: 'อีเมล', phone: 'โทรศัพท์', categories: 'หมวด', categoriesHelp: 'คั่นด้วยจุลภาค เช่น IT, ทำความสะอาด, เครื่องแบบ',
+  supplies: 'สิ่งที่จำหน่าย', paymentTerms: 'เงื่อนไขการชำระเงิน', note: 'หมายเหตุ', contacts: 'ผู้ติดต่อ', addContact: '+ ผู้ติดต่อ', contactName: 'ชื่อ', contactRole: 'ตำแหน่ง', remove: 'ลบ',
+  riskQs: 'คำถามสำหรับ eGRC', riskHelp: 'ถ้าเลือกข้อใดข้อหนึ่ง ผู้ขายจะถูกส่งไปที่บุคคลภายนอกใน eGRC เพื่อประเมิน และใบสั่งซื้อจะเป็นไปตามผลการประเมิน',
+  q_handles_pd: 'เห็นหรือเก็บข้อมูลส่วนบุคคลให้เรา (พนักงาน ลูกค้า)', q_critical: 'ถ้าไม่มีผู้ขายรายนี้ เราให้บริการไม่ได้',
+  q_site_access: 'พนักงานของผู้ขายทำงานในไซต์ของเราโดยไม่มีผู้ดูแล', q_system_access: 'ได้รับบัญชีผู้ใช้ในระบบของเรา',
+  status: 'สถานะ', st_active: 'ใช้งาน', st_on_hold: 'ระงับชั่วคราว', st_blocked: 'ห้ามซื้อ', why: 'เหตุผล', setStatus: 'เปลี่ยนสถานะ', activate: 'ใช้งาน', hold: 'ระงับชั่วคราว', block: 'ห้ามซื้อ',
+  blockHelp: 'ผู้ขายที่ห้ามซื้อจะออกใบสั่งซื้อใหม่ไม่ได้ ระงับชั่วคราวจะแสดงคำเตือน',
+  review: 'การประเมินใน eGRC', rv_not_needed: 'ไม่ต้องประเมิน', rv_pending: 'ยังไม่เสร็จ', rv_ok: 'ผ่าน', rv_failed: 'ไม่ผ่าน', rv_overdue: 'เลยกำหนด',
+  tier: 'ระดับ', rating: 'ผล', completed: 'ประเมินเมื่อ', validUntil: 'ใช้ได้ถึง', inProgress: 'กำลังประเมินอยู่', synced: 'อ่านจาก eGRC ล่าสุด', never: 'ยังไม่เคย',
+  refresh: 'อ่านจาก eGRC ตอนนี้', refreshAsked: 'ส่งคำถามไปที่ eGRC แล้ว คำตอบมักมาภายในหนึ่งนาที แล้วเปิดผู้ขายอีกครั้ง',
+  sendAll: 'ส่งทั้งหมดไปที่ eGRC อีกครั้ง', sendAllDone: 'ส่งผู้ขาย {n} รายไปที่ eGRC แล้ว', sendAllHelp: 'ใช้ตอนเชื่อมครั้งแรก หรือเมื่อข้อมูลใน eGRC หายไป',
+  egrcHelp: 'ทีม GRC ใน eGRC จัดระดับผู้ขายและประเมิน ผลจะกลับมาที่นี่ทุก 30 นาที',
+  orders: 'ใบสั่งซื้อ', ordersN: 'ใบสั่งซื้อ', onTime: 'ส่งตรงเวลา', receipts: 'การส่งของ', noOrders: 'ยังไม่มีใบสั่งซื้อ',
+  kActive: 'ผู้ขายที่ใช้งาน', kNeedReview: 'ต้องประเมินใน eGRC', kPending: 'การประเมินยังไม่เสร็จ', kFailed: 'ไม่ผ่านหรือเลยกำหนด', kHeld: 'ระงับหรือห้ามซื้อ',
+  wFailed: 'ผู้ขายที่ไม่ผ่านการประเมินหรือเลยกำหนด', wPending: 'ผู้ขายที่รอการประเมินใน eGRC', wHeld: 'ผู้ขายที่ระงับชั่วคราว', wNothing: 'ไม่มีรายการรอ',
+  none: 'ยังไม่มีผู้ขาย', viewer: 'คุณค้นหาผู้ขายได้ ฝ่ายบัญชีและผู้จัดการผู้ขายเป็นผู้แก้ไข',
+  createdBy: 'เพิ่มโดย',
+};
+export type TKey = keyof Dict;
+export const tx = (k: TKey) => (lang === 'th' ? th : en)[k];
