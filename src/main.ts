@@ -40,7 +40,7 @@ const kpi = (v: string | number, l: string, tone = '', go?: () => void) =>
   h(go ? 'button' : 'div', { class: `kpi ${tone}`, onclick: go }, h('div', { class: 'v' }, v), h('div', { class: 'l' }, l));
 const stPill = (s: string) => h('span', { class: `pill ${s === 'active' ? 'grn' : s === 'on_hold' ? 'amb' : 'red'}` }, tx(('st_' + s) as TKey));
 const rvPill = (s: string) => h('span', { class: `pill ${s === 'ok' ? 'grn' : s === 'pending' ? 'amb' : s === 'not_needed' ? '' : 'red'}` }, `${tx('review')}: ${tx(('rv_' + s) as TKey)}`);
-const goTab = (k: Tab) => { tab = k; open = null; history.replaceState(null, '', '#' + (k === 'dashboard' ? 'team' : k)); render(); };
+const goTab = (k: Tab) => { tab = k; open = null; history.replaceState(null, '', '#' + k); render(); };
 const bad = () => sups.filter((s) => ['failed', 'overdue'].includes(s.review_state));
 const waiting = () => sups.filter((s) => s.review_state === 'pending');
 const held = () => sups.filter((s) => s.status !== 'active');
