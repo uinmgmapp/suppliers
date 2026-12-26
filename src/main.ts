@@ -23,7 +23,9 @@ const FLAGS = ['handles_pd', 'critical', 'site_access', 'system_access'] as cons
 
 const root = document.getElementById('app')!;
 let me: Whoami;
-let tab: Tab = (TABS as readonly string[]).includes(location.hash.slice(1)) ? location.hash.slice(1) as Tab : 'dashboard';
+/** The page in the address: Self/Team in the menu opens the overview, shown as #team (old #dashboard links still work). */
+const hashKey = () => { const k = location.hash.slice(1); return k === 'team' ? 'dashboard' : k; };
+let tab: Tab = (TABS as readonly string[]).includes(hashKey()) ? hashKey() as Tab : 'dashboard';
 let sups: Supplier[] = [], orders: Order[] = [];
 let open: Supplier | null = null;
 let fq = '', fStatus = '', fReview = '', fCat = '';
@@ -38,7 +40,7 @@ const kpi = (v: string | number, l: string, tone = '', go?: () => void) =>
   h(go ? 'button' : 'div', { class: `kpi ${tone}`, onclick: go }, h('div', { class: 'v' }, v), h('div', { class: 'l' }, l));
 const stPill = (s: string) => h('span', { class: `pill ${s === 'active' ? 'grn' : s === 'on_hold' ? 'amb' : 'red'}` }, tx(('st_' + s) as TKey));
 const rvPill = (s: string) => h('span', { class: `pill ${s === 'ok' ? 'grn' : s === 'pending' ? 'amb' : s === 'not_needed' ? '' : 'red'}` }, `${tx('review')}: ${tx(('rv_' + s) as TKey)}`);
-const goTab = (k: Tab) => { tab = k; open = null; history.replaceState(null, '', '#' + k); render(); };
+const goTab = (k: Tab) => { tab = k; open = null; history.replaceState(null, '', '#' + (k === 'dashboard' ? 'team' : k)); render(); };
 const bad = () => sups.filter((s) => ['failed', 'overdue'].includes(s.review_state));
 const waiting = () => sups.filter((s) => s.review_state === 'pending');
 const held = () => sups.filter((s) => s.status !== 'active');
