@@ -31,8 +31,11 @@ let open: Supplier | null = null;
 let fq = '', fStatus = '', fReview = '', fCat = '';
 let role = '';
 
-const canEdit = () => ['admin', 'manager'].includes(role);
-const isAdmin = () => role === 'admin';
+// what the person may do here (Admin > Users Management > Roles & rights)
+let rights: string[] = [];
+const may = (r: string) => rights.includes(r);
+const canEdit = () => may('edit');
+const isAdmin = () => may('send');
 const opt = (v: string, label: string, sel = false) => h('option', { value: v, selected: sel || undefined }, label);
 const d = (iso: string | null | undefined) => (iso ? fmtDate(iso.slice(0, 10), lang) : '');
 const sName = (s: Supplier) => (lang === 'th' && s.name_th ? s.name_th : s.name);
@@ -57,6 +60,7 @@ async function start() {
   if (!me.employee) { notice(root, tx('title'), t('notLinked'), h('button', { class: 'go', onclick: signOut }, t('signOut'))); return; }
   const r = await sb.rpc('srm_my_role');
   role = (r.data as string | null) ?? '';
+  rights = ((await sb.rpc('srm_my_rights')).data as string[] | null) ?? [];
   if (!role) { notice(root, tx('title'), tx('noAccess'), h('a', { class: 'go', href: '../' }, '← ' + t('appName'))); return; }
   try { await loadAll(); } catch (e) { notice(root, tx('title'), errText(e), h('a', { class: 'go', href: '../' }, '← ' + t('appName'))); return; }
   const sh = location.hash.match(/^#s-([0-9a-f-]{36})$/);
@@ -148,7 +152,7 @@ function supplierView(s: Supplier) {
   return [
     h('div', { class: 'filters' }, h('button', { class: 'btn', onclick: () => { open = null; history.replaceState(null, '', '#suppliers'); render(); } }, '← ' + tx('back')),
       canEdit() ? h('button', { class: 'btn', onclick: () => editSupplier(s) }, tx('edit')) : null,
-      canEdit() ? h('button', { class: 'btn', onclick: () => statusSheet(s) }, tx('setStatus')) : null),
+      may('status') ? h('button', { class: 'btn', onclick: () => statusSheet(s) }, tx('setStatus')) : null),
     h('div', { class: 'row pad0' }, stPill(s.status), s.needs_review ? rvPill(s.review_state) : null, s.status_note ? h('span', { class: 'mut sm' }, s.status_note) : null),
     h('div', { class: 'grid2' },
       card(tx('suppliers'), h('div', { class: 'fg' }, row(tx('name'), s.name), row(tx('nameTh'), s.name_th), row(tx('regNo'), s.reg_no), row(tx('address'), s.address),
@@ -162,7 +166,7 @@ function supplierView(s: Supplier) {
           s.needs_review ? h('div', { class: 'fg' }, row(tx('tier'), s.tier), row(tx('rating'), s.review_rating), row(tx('completed'), d(s.review_completed)), row(tx('validUntil'), d(s.review_valid_until)),
             row(tx('synced'), s.review_synced_at ? fmtDateTime(s.review_synced_at, lang) : tx('never'))) : h('div', { class: 'mut sm' }, tx('rv_not_needed')),
           s.review_in_progress ? h('div', { class: 'banner info' }, tx('inProgress')) : null,
-          s.needs_review ? h('div', { class: 'row pad0' }, h('button', { class: 'btn sm', onclick: async () => { await rpc('srm_refresh_reviews', {}); toast(tx('refreshAsked')); } }, tx('refresh'))) : null,
+          s.needs_review && may('refresh') ? h('div', { class: 'row pad0' }, h('button', { class: 'btn sm', onclick: async () => { await rpc('srm_refresh_reviews', {}); toast(tx('refreshAsked')); } }, tx('refresh'))) : null,
           h('div', { class: 'mut sm' }, tx('egrcHelp')),
         ] as Node[]),
         card(`${tx('orders')} (${so.length})`, so.length ? h('ul', { class: 'list' }, so.slice(0, 30).map((o) => h('li', null, h('div', { class: 'grow' }, h('span', { class: 'ref' }, o.ref ?? '—'), ' ', d(o.issued_at ?? o.created_at)),
